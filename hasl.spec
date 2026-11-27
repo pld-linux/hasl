@@ -6,18 +6,17 @@
 Summary:	Hassle free SASL client library
 Summary(pl.UTF-8):	Bezproblemowa biblioteka klienta SASL
 Name:		hasl
-Version:	0.5.0
+Version:	0.6.0
 Release:	1
 License:	LGPL v2.1+
 Group:		Libraries
 Source0:	https://downloads.sourceforge.net/pidgin/%{name}-%{version}.tar.xz
-# Source0-md5:	73ee0432d3933e709782516cca0f67af
+# Source0-md5:	8cac6a7f46ecc26f4dac5966179af940
 URL:		https://keep.imfreedom.org/hasl/hasl/
 # C17
 BuildRequires:	gcc >= 6:7
-%{?with_apidocs:BuildRequires:	gi-docgen >= 2021.1}
+%{?with_apidocs:BuildRequires:	gi-docgen >= 2025.3}
 BuildRequires:	glib2-devel >= 1:2.76
-BuildRequires:	libidn-devel >= 1.38
 BuildRequires:	meson >= 1.1.0
 BuildRequires:	ninja >= 1.5
 BuildRequires:	pkgconfig
@@ -41,7 +40,6 @@ Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki hasl
 Group:		Development/Libraries
 Requires:	%{name} = %{version}-%{release}
 Requires:	glib2-devel >= 1:2.76
-Requires:	libidn-devel >= 1.38
 
 %description devel
 Header files for hasl library.
@@ -79,7 +77,7 @@ Dokumentacja API biblioteki hasl.
 %build
 %meson \
 	%{!?with_static_libs:--default-library=shared} \
-	%{!?with_apidocs:-Ddocs=false}
+	%{!?with_apidocs:-Ddoc=false}
 
 %meson_build
 
