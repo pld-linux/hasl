@@ -24,7 +24,7 @@ BuildRequires:	rpm-build >= 4.6
 BuildRequires:	rpmbuild(macros) >= 2.042
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	xz
-Requires:	glib2 >= 1:2.76
+Requires:	glib2%{?_isa} >= 1:2.76
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -38,8 +38,8 @@ biblioteka kliencka uwierzytlniania i bezpieczeństwa.
 Summary:	Header files for hasl library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki hasl
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	glib2-devel >= 1:2.76
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	glib2-devel%{?_isa} >= 1:2.76
 
 %description devel
 Header files for hasl library.
@@ -51,7 +51,7 @@ Pliki nagłówkowe biblioteki hasl.
 Summary:	Static hasl library
 Summary(pl.UTF-8):	Statyczna biblioteka hasl
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static hasl library.
